@@ -12,3 +12,11 @@ endpoints are limited to 20 requests per 15 minutes.
 
 Run the automated tests with `npm test`. The tests use Node's built-in test
 runner and do not require a database connection.
+
+## Vercel
+
+Import this repository into Vercel with the **Other** framework preset. Set
+`MONGODB_URI`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, and `JWT_SECRET` in the
+project's environment variables. The serverless handler in `api/index.js`
+reuses the Express app and database connection; `vercel.json` routes requests
+to it in the Singapore (`sin1`) region.
